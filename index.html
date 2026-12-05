@@ -657,6 +657,288 @@ gtag('config', 'G-TDJBQG8VKC');
     .letter-body { font-size: 1.15rem; padding: 0 8px; }
   }
 </style>
+<style id="second-cup-experience">
+/* =========================================================
+   THE SECOND CUP — CINEMATIC COVER + LIVING ATMOSPHERE
+   ========================================================= */
+
+/* ---------- COVER ---------- */
+body.cover-open { overflow: hidden; }
+body.cover-open .top-nav,
+body.cover-open .page-flip-nav,
+body.cover-open .keyboard-hint,
+body.cover-open #soundDock,
+body.cover-open #progressText,
+body.cover-open .float-btn { opacity: 0 !important; pointer-events: none !important; }
+
+.cover {
+  position: fixed; inset: 0; z-index: 10000;
+  overflow: hidden; color: #fff;
+  background: #07080f;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-body);
+}
+.cover-sky {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% 108%, rgba(214,120,62,0.55) 0%, rgba(150,70,60,0.35) 30%, transparent 62%),
+    linear-gradient(180deg, #05060d 0%, #0d1024 30%, #241a33 58%, #4a2a2c 78%, #6d3b26 100%);
+  animation: skyBreathe 18s ease-in-out infinite alternate;
+}
+@keyframes skyBreathe { from { filter: saturate(0.95) brightness(0.95); } to { filter: saturate(1.15) brightness(1.05); } }
+
+.cover-moon {
+  position: absolute; top: 9%; right: 13%;
+  width: 74px; height: 74px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #fff8e6 0%, #f3e2b8 45%, #d9c08a 100%);
+  box-shadow: 0 0 40px 10px rgba(255,236,190,0.28), 0 0 140px 60px rgba(255,220,160,0.10);
+  opacity: 0; animation: moonRise 3.5s 0.4s ease forwards;
+}
+@keyframes moonRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 0.92; transform: translateY(0); } }
+
+.cover-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.cover-city {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 62%;
+  opacity: 0; animation: cityIn 2.6s 0.2s ease forwards;
+}
+@keyframes cityIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.cover-city .win { animation: winGlow 7s ease-in-out infinite; }
+.cover-city .win.tw { animation: winTwinkle 9s steps(1) infinite; }
+@keyframes winGlow { 0%,100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes winTwinkle { 0%, 62% { opacity: 0.9; } 63%, 78% { opacity: 0.08; } 79%, 100% { opacity: 0.9; } }
+
+.cover-track {
+  position: absolute; left: 0; right: 0; bottom: 2.5%;
+  height: 70px; pointer-events: none; z-index: 1;
+}
+.cover-track::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 6px; height: 5px;
+  background: linear-gradient(90deg, #0b0807, #1a120e 50%, #0b0807);
+  box-shadow: 0 -1px 0 rgba(255,200,140,0.08);
+}
+.cover-train {
+  position: absolute; bottom: 10px; left: 0; width: 1100px; height: 52px;
+  transform: translateX(110vw);
+  animation: trainPass 22s 3.2s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(255,190,110,0.25));
+}
+@keyframes trainPass {
+  0%   { transform: translateX(110vw); }
+  45%  { transform: translateX(-1150px); }
+  100% { transform: translateX(-1150px); }
+}
+.cover-train .tw-light { animation: trainFlicker 0.9s steps(2) infinite; }
+@keyframes trainFlicker { 50% { opacity: 0.75; } }
+
+.cover-glow {
+  position: absolute; left: 50%; top: 50%;
+  width: 760px; height: 760px; margin: -420px 0 0 -380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,196,120,0.20) 0%, rgba(255,170,90,0.07) 38%, transparent 66%);
+  animation: glowPulse 6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes glowPulse { from { transform: scale(0.94); opacity: 0.8; } to { transform: scale(1.04); opacity: 1; } }
+.cover-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, transparent 38%, rgba(0,0,0,0.62) 100%);
+}
+
+.cover-center {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 24px; max-width: 640px;
+  transition: transform 1.4s cubic-bezier(.2,.7,.2,1), opacity 1.1s ease, filter 1.1s ease;
+}
+.cups { width: min(320px, 72vw); height: auto; overflow: visible; margin-bottom: 6px; }
+.cups .cup { transform-box: fill-box; opacity: 0; animation: cupIn 1.4s ease forwards; }
+.cups .cup-left { animation-delay: 0.6s; }
+.cups .cup-right { animation-delay: 1.3s; }
+@keyframes cupIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.cups .tea-right { transform-box: fill-box; transform-origin: center; transform: scaleY(0); opacity: 0; animation: teaPour 1.6s 2.4s cubic-bezier(.3,.7,.3,1) forwards; }
+@keyframes teaPour { to { transform: scaleY(1); opacity: 1; } }
+.cups .steam { fill: none; stroke: rgba(255,244,228,0.6); stroke-width: 3.2; stroke-linecap: round;
+  stroke-dasharray: 34 100; stroke-dashoffset: 134; opacity: 0;
+  animation: steamRise 4.8s linear infinite; }
+.cups .steam.l1 { animation-delay: 1.6s; }
+.cups .steam.l2 { animation-delay: 3.1s; }
+.cups .steam.r1 { animation-delay: 3.6s; }
+.cups .steam.r2 { animation-delay: 5.0s; }
+@keyframes steamRise {
+  0%   { stroke-dashoffset: 134; opacity: 0; }
+  15%  { opacity: 0.85; }
+  80%  { opacity: 0.35; }
+  100% { stroke-dashoffset: -34; opacity: 0; }
+}
+.cups .meet { fill: none; stroke: rgba(255,232,196,0.55); stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; animation: meetDraw 3.4s 4.4s ease-in-out forwards, meetBreathe 5s 7.8s ease-in-out infinite; }
+@keyframes meetDraw { to { stroke-dashoffset: 0; } }
+@keyframes meetBreathe { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+.cups .spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: sparkIn 1.4s 7.4s ease forwards, sparkle 3.2s 8.8s ease-in-out infinite; }
+@keyframes sparkIn { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes sparkle { 0%,100% { opacity: 0.6; transform: scale(0.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(20deg); } }
+
+.cover-kicker {
+  font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.55em;
+  text-transform: uppercase; color: rgba(232,200,140,0.75);
+  opacity: 0; animation: fadeRise 1.4s 2.0s ease forwards; margin: 6px 0 10px;
+}
+.cover-title {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(2.5rem, 7.5vw, 4.6rem); line-height: 1.05; letter-spacing: 0.01em;
+  margin: 0 0 14px; white-space: nowrap;
+  background: linear-gradient(100deg, #f3dfb4 0%, #fff6e0 30%, #d4a843 45%, #fff6e0 60%, #f3dfb4 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: goldSheen 9s 5s ease-in-out infinite;
+  text-shadow: 0 0 40px rgba(255,200,120,0.12);
+}
+.cover-title .ch { display: inline-block; opacity: 0; transform: translateY(26px); filter: blur(8px);
+  animation: letterIn 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+  background: inherit; -webkit-background-clip: text; background-clip: text; }
+@keyframes letterIn { to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes goldSheen { 0%,100% { background-position: 100% 0; } 50% { background-position: 0% 0; } }
+
+.cover-rule { display: flex; align-items: center; gap: 14px; color: rgba(232,200,140,0.8); font-size: 0.9rem;
+  opacity: 0; animation: fadeRise 1.2s 3.4s ease forwards; margin-bottom: 18px; }
+.cover-rule span { display: block; height: 1px; width: 70px; background: linear-gradient(90deg, transparent, rgba(232,200,140,0.7)); }
+.cover-rule span:last-child { transform: scaleX(-1); }
+
+.cover-quote {
+  max-width: 440px; font-style: italic; font-size: clamp(1rem, 2.6vw, 1.15rem); line-height: 1.75;
+  color: rgba(255,240,220,0.78); margin: 0 0 30px;
+  opacity: 0; animation: fadeRise 1.8s 3.9s ease forwards;
+}
+.cover-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+  opacity: 0; animation: fadeRise 1.4s 4.8s ease forwards; }
+.cover-btn {
+  font-family: var(--font-body); font-size: 1rem; letter-spacing: 0.06em;
+  padding: 13px 30px; border-radius: 999px; cursor: pointer;
+  transition: transform .35s ease, box-shadow .35s ease, background .35s ease, color .35s ease;
+}
+.cover-btn.primary {
+  border: none; color: #2a1d10;
+  background: linear-gradient(135deg, #f4d58d 0%, #d4a843 55%, #b8860b 100%);
+  box-shadow: 0 0 0 0 rgba(212,168,67,0.55), 0 10px 30px rgba(212,168,67,0.25);
+  animation: btnPulse 3.2s 6.5s ease-out infinite;
+}
+.cover-btn.primary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 34px rgba(244,213,141,0.5), 0 14px 34px rgba(212,168,67,0.35); }
+@keyframes btnPulse { 0% { box-shadow: 0 0 0 0 rgba(212,168,67,0.5), 0 10px 30px rgba(212,168,67,0.25); }
+  70% { box-shadow: 0 0 0 18px rgba(212,168,67,0), 0 10px 30px rgba(212,168,67,0.25); }
+  100% { box-shadow: 0 0 0 0 rgba(212,168,67,0), 0 10px 30px rgba(212,168,67,0.25); } }
+.cover-btn.ghost { background: rgba(255,255,255,0.04); color: rgba(255,236,200,0.9); border: 1px solid rgba(232,200,140,0.45); backdrop-filter: blur(6px); }
+.cover-btn.ghost:hover { background: rgba(232,200,140,0.14); transform: translateY(-2px); }
+.cover-btn .resume-where { display: block; font-size: 0.68rem; letter-spacing: 0.08em; opacity: 0.7; margin-top: 2px; font-style: italic; }
+
+.cover-mood { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;
+  opacity: 0; animation: fadeRise 1.4s 5.6s ease forwards; }
+.cover-mood-label { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,236,200,0.5); margin-right: 4px; width: 100%; margin-bottom: 4px; }
+.mood-chip {
+  font-family: var(--font-body); font-size: 0.82rem; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  color: rgba(255,240,220,0.75); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  transition: all .3s ease;
+}
+.mood-chip:hover { color: #fff; border-color: rgba(232,200,140,0.6); }
+.mood-chip.active { color: #2a1d10; background: #e8c88c; border-color: #e8c88c; box-shadow: 0 0 18px rgba(232,200,140,0.35); }
+.cover-sub { margin-top: 22px; font-size: 0.74rem; letter-spacing: 0.12em; color: rgba(255,236,200,0.42);
+  opacity: 0; animation: fadeRise 1.6s 6.2s ease forwards; }
+@keyframes fadeRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.cover-whiteout {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 42%, #fff7e8 0%, #f8f1e4 45%, #e9dcc4 100%);
+  transition: opacity 1.1s ease 0.35s;
+}
+.cover.opening .cover-center { transform: scale(1.12); opacity: 0; filter: blur(6px); }
+.cover.opening .cover-whiteout { opacity: 1; }
+.cover.opening .cover-city, .cover.opening .cover-track { transition: transform 1.6s ease; transform: translateY(40px) scale(1.05); }
+.cover.closing { opacity: 0; transition: opacity 0.9s ease; }
+
+/* reading entrance */
+body.just-opened .book-wrapper { animation: bookIn 1.2s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes bookIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- LIVING ATMOSPHERE (behind the pages) ---------- */
+#atmos { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#atmos .tint { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s ease; }
+#atmos .tint.on { opacity: 1; }
+#atmos canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#atmos .lamp { position: absolute; inset: 0; opacity: 0; transition: opacity 2s ease;
+  background: radial-gradient(60% 50% at 50% 30%, rgba(255,190,110,0.16), transparent 70%); }
+#atmos.m-letter .lamp { opacity: 1; animation: candle 3.2s ease-in-out infinite; }
+#atmos.m-home .lamp { opacity: 0.8; }
+@keyframes candle { 0%,100% { filter: brightness(1); } 30% { filter: brightness(1.25); } 45% { filter: brightness(0.9); } 70% { filter: brightness(1.15); } }
+.book-wrapper { position: relative; z-index: 1; }
+
+.mood-toast {
+  position: fixed; left: 50%; bottom: 84px; z-index: 900;
+  transform: translate(-50%, 12px); opacity: 0;
+  font-family: var(--font-body); font-style: italic; font-size: 0.85rem; letter-spacing: 0.04em;
+  color: rgba(255,240,220,0.92); background: rgba(20,14,10,0.72); backdrop-filter: blur(8px);
+  border: 1px solid rgba(232,200,140,0.25); padding: 8px 18px; border-radius: 999px;
+  transition: opacity .8s ease, transform .8s ease; pointer-events: none; white-space: nowrap;
+}
+.mood-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* page turns */
+.pages-container { transition: opacity .32s ease, transform .32s ease, filter .32s ease; }
+.pages-container.turning { opacity: 0; transform: translateY(10px); filter: blur(3px); }
+
+/* paragraph reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.highlight-line.rv.in { animation: lineGlow 2.4s ease .3s 1; }
+@keyframes lineGlow { 0% { background-color: rgba(212,168,67,0); } 35% { background-color: rgba(212,168,67,0.14); } 100% { background-color: rgba(212,168,67,0); } }
+.diary-entry.rv { clip-path: inset(0 100% 0 0); opacity: 1; transform: none; transition: clip-path 2.2s cubic-bezier(.4,.1,.2,1); }
+.diary-entry.rv.in { clip-path: inset(0 0 0 0); }
+.letter-body .rv { transform: translateY(8px) rotate(-0.4deg); }
+
+/* chapter divider lines draw in */
+.page-group.active .chapter-divider-line { transform-origin: center; animation: drawLine 1.2s .5s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.page-group.active .chapter-divider-icon, .page-group.active .part-icon { display: inline-block; animation: iconFloat 4s 1.2s ease-in-out infinite; }
+@keyframes iconFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* tea-cup progress in the bottom bar */
+.tea-progress { display: inline-flex; align-items: center; gap: 8px; }
+.tea-progress svg { width: 22px; height: 22px; overflow: visible; }
+.tea-progress .tp-fill { transition: y .9s ease, height .9s ease; }
+.tea-progress .tp-steam { stroke: rgba(212,168,67,0.7); fill: none; stroke-width: 1.3; stroke-linecap: round;
+  stroke-dasharray: 6 14; animation: tpSteam 2.6s linear infinite; }
+@keyframes tpSteam { from { stroke-dashoffset: 20; opacity: .9; } to { stroke-dashoffset: 0; opacity: 0; } }
+
+/* ambience dock (restyled sound buttons) */
+#soundDock { position: fixed !important; top: auto !important; bottom: 84px; right: 18px !important; z-index: 950 !important;
+  flex-direction: column; gap: 6px; transition: opacity .4s ease; }
+#soundDock .dock-toggle { display: none; }
+.sound-btn { backdrop-filter: blur(8px); background: rgba(20,14,10,0.6) !important; border: 1px solid rgba(232,200,140,0.18) !important; border-radius: 999px !important; padding: 7px 13px !important; transition: all .3s ease; }
+.sound-btn.active { background: #e8c88c !important; color: #2a1d10 !important; border-color: #e8c88c !important; box-shadow: 0 0 16px rgba(232,200,140,0.35); }
+
+/* fix: flattened highlight-line rule */
+.highlight-line { position: relative; cursor: pointer; display: block; }
+
+@media (max-width: 768px) {
+  .cover-moon { width: 52px; height: 52px; right: 10%; }
+  .cover-track { bottom: 1.5%; }
+  .cups { width: min(260px, 62vw); }
+  .cover-sub { display: none; }
+  .cover-mood { margin-top: 18px; }
+  .cover-glow { width: 520px; height: 520px; margin: -300px 0 0 -260px; }
+  .cover-btn { padding: 12px 24px; font-size: 0.95rem; }
+  .mood-toast { bottom: 76px; font-size: 0.78rem; }
+  #soundDock { bottom: 74px; right: 10px !important; }
+  #soundDock .sound-btn:not(.dock-toggle) { display: none; }
+  #soundDock.open .sound-btn:not(.dock-toggle) { display: block; }
+  #soundDock .dock-toggle { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover *, .rv, .pages-container { animation-duration: 0.01s !important; animation-delay: 0s !important; transition-duration: 0.01s !important; }
+  .rv { opacity: 1; transform: none; clip-path: none !important; }
+  .cover-train { display: none; }
+}
+</style>
+
 </head>
 <body>
 
@@ -693,30 +975,30 @@ gtag('config', 'G-TDJBQG8VKC');
     <!-- PART ONE -->
     <div class="toc-part">
       <div class="toc-part-title">Part One — The Quiet Life</div>
-      <a class="toc-item active" data-page="1" onclick="goToPage(1); closeTOC();">
+      <a class="toc-item active" data-page="2" onclick="goToPage(2); closeTOC();">
         <span class="toc-item-number">1</span>
         <span class="toc-item-title">The 7:42 Local</span>
         <span class="toc-item-icon">🚂</span>
       </a>
-      <a class="toc-item" data-page="2" onclick="goToPage(2); closeTOC();">
+      <a class="toc-item" data-page="3" onclick="goToPage(3); closeTOC();">
         <span class="toc-item-number">2</span>
         <span class="toc-item-title">The Girl Under the Neem Tree</span>
         <span class="toc-item-icon">🌿</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="3" onclick="goToPage(3); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="4" onclick="goToPage(4); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (I)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="4" onclick="goToPage(4); closeTOC();">
+      <a class="toc-item" data-page="5" onclick="goToPage(5); closeTOC();">
         <span class="toc-item-number">3</span>
         <span class="toc-item-title">Manish and Midnight</span>
       </a>
-      <a class="toc-item" data-page="5" onclick="goToPage(5); closeTOC();">
+      <a class="toc-item" data-page="6" onclick="goToPage(6); closeTOC();">
         <span class="toc-item-number">4</span>
         <span class="toc-item-title">The Library and The Wrong Book</span>
       </a>
-      <a class="toc-item" data-page="6" onclick="goToPage(6); closeTOC();">
+      <a class="toc-item" data-page="7" onclick="goToPage(7); closeTOC();">
         <span class="toc-item-number">5</span>
         <span class="toc-item-title">Platform Number 3</span>
         <span class="toc-item-icon">🚂</span>
@@ -726,48 +1008,48 @@ gtag('config', 'G-TDJBQG8VKC');
     <!-- PART TWO -->
     <div class="toc-part">
       <div class="toc-part-title">Part Two — Closer</div>
-      <a class="toc-item" data-page="7" onclick="goToPage(7); closeTOC();">
+      <a class="toc-item" data-page="8" onclick="goToPage(8); closeTOC();">
         <span class="toc-item-number">6</span>
         <span class="toc-item-title">The Rain and The Umbrella</span>
         <span class="toc-item-icon">🌧️</span>
       </a>
-      <a class="toc-item" data-page="8" onclick="goToPage(8); closeTOC();">
+      <a class="toc-item" data-page="9" onclick="goToPage(9); closeTOC();">
         <span class="toc-item-number">7</span>
         <span class="toc-item-title">The Umbrella Return</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="9" onclick="goToPage(9); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="10" onclick="goToPage(10); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (II)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="10" onclick="goToPage(10); closeTOC();">
+      <a class="toc-item" data-page="11" onclick="goToPage(11); closeTOC();">
         <span class="toc-item-number">8</span>
         <span class="toc-item-title">What Riya Sees</span>
       </a>
-      <a class="toc-item" data-page="11" onclick="goToPage(11); closeTOC();">
+      <a class="toc-item" data-page="12" onclick="goToPage(12); closeTOC();">
         <span class="toc-item-number">9</span>
         <span class="toc-item-title">The Neem Tree Conversations</span>
         <span class="toc-item-icon">🌿</span>
       </a>
-      <a class="toc-item" data-page="12" onclick="goToPage(12); closeTOC();">
+      <a class="toc-item" data-page="13" onclick="goToPage(13); closeTOC();">
         <span class="toc-item-number">10</span>
         <span class="toc-item-title">Manish Visits</span>
       </a>
-      <a class="toc-item" data-page="13" onclick="goToPage(13); closeTOC();">
+      <a class="toc-item" data-page="14" onclick="goToPage(14); closeTOC();">
         <span class="toc-item-number">11</span>
         <span class="toc-item-title">Sweety's Secret</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="14" onclick="goToPage(14); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="15" onclick="goToPage(15); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (III)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="15" onclick="goToPage(15); closeTOC();">
+      <a class="toc-item" data-page="16" onclick="goToPage(16); closeTOC();">
         <span class="toc-item-number">12</span>
         <span class="toc-item-title">The Train</span>
         <span class="toc-item-icon">🚂</span>
       </a>
-      <a class="toc-item" data-page="16" onclick="goToPage(16); closeTOC();">
+      <a class="toc-item" data-page="17" onclick="goToPage(17); closeTOC();">
         <span class="toc-item-number">13</span>
         <span class="toc-item-title">The Neem Tree Confession</span>
         <span class="toc-item-icon">🌿</span>
@@ -777,51 +1059,51 @@ gtag('config', 'G-TDJBQG8VKC');
     <!-- PART THREE -->
     <div class="toc-part">
       <div class="toc-part-title">Part Three — The Apartment</div>
-      <a class="toc-item" data-page="17" onclick="goToPage(17); closeTOC();">
+      <a class="toc-item" data-page="18" onclick="goToPage(18); closeTOC();">
         <span class="toc-item-number">14</span>
         <span class="toc-item-title">Mumbai Rain, Virar Door</span>
         <span class="toc-item-icon">🌧️</span>
       </a>
-      <a class="toc-item" data-page="18" onclick="goToPage(18); closeTOC();">
+      <a class="toc-item" data-page="19" onclick="goToPage(19); closeTOC();">
         <span class="toc-item-number">15</span>
         <span class="toc-item-title">The Second Cup</span>
         <span class="toc-item-icon">☕</span>
       </a>
-      <a class="toc-item" data-page="19" onclick="goToPage(19); closeTOC();">
+      <a class="toc-item" data-page="20" onclick="goToPage(20); closeTOC();">
         <span class="toc-item-number">16</span>
         <span class="toc-item-title">The Morning After</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="20" onclick="goToPage(20); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="21" onclick="goToPage(21); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (IV)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="21" onclick="goToPage(21); closeTOC();">
+      <a class="toc-item" data-page="22" onclick="goToPage(22); closeTOC();">
         <span class="toc-item-number">17</span>
         <span class="toc-item-title">She Comes Back</span>
       </a>
-      <a class="toc-item" data-page="22" onclick="goToPage(22); closeTOC();">
+      <a class="toc-item" data-page="23" onclick="goToPage(23); closeTOC();">
         <span class="toc-item-number">18</span>
         <span class="toc-item-title">Their Private Universe</span>
       </a>
-      <a class="toc-item" data-page="23" onclick="goToPage(23); closeTOC();">
+      <a class="toc-item" data-page="24" onclick="goToPage(24); closeTOC();">
         <span class="toc-item-number">19</span>
         <span class="toc-item-title">What Riya Knows</span>
       </a>
-      <a class="toc-item" data-page="24" onclick="goToPage(24); closeTOC();">
+      <a class="toc-item" data-page="25" onclick="goToPage(25); closeTOC();">
         <span class="toc-item-number">20</span>
         <span class="toc-item-title">The Diary She Heard</span>
         <span class="toc-item-icon">🖊️</span>
       </a>
-      <a class="toc-item" data-page="25" onclick="goToPage(25); closeTOC();">
+      <a class="toc-item" data-page="26" onclick="goToPage(26); closeTOC();">
         <span class="toc-item-number">21</span>
         <span class="toc-item-title">Manish and Riya</span>
       </a>
-      <a class="toc-item" data-page="26" onclick="goToPage(26); closeTOC();">
+      <a class="toc-item" data-page="27" onclick="goToPage(27); closeTOC();">
         <span class="toc-item-number">22</span>
         <span class="toc-item-title">The Night She Stayed</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="27" onclick="goToPage(27); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="28" onclick="goToPage(28); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (V)</span>
         <span class="toc-item-icon">💌</span>
@@ -831,44 +1113,44 @@ gtag('config', 'G-TDJBQG8VKC');
     <!-- PART FOUR -->
     <div class="toc-part">
       <div class="toc-part-title">Part Four — The Storm</div>
-      <a class="toc-item" data-page="28" onclick="goToPage(28); closeTOC();">
+      <a class="toc-item" data-page="29" onclick="goToPage(29); closeTOC();">
         <span class="toc-item-number">23</span>
         <span class="toc-item-title">The Call from Home</span>
       </a>
-      <a class="toc-item" data-page="29" onclick="goToPage(29); closeTOC();">
+      <a class="toc-item" data-page="30" onclick="goToPage(30); closeTOC();">
         <span class="toc-item-number">24</span>
         <span class="toc-item-title">The Doctor</span>
       </a>
-      <a class="toc-item" data-page="30" onclick="goToPage(30); closeTOC();">
+      <a class="toc-item" data-page="31" onclick="goToPage(31); closeTOC();">
         <span class="toc-item-number">25</span>
         <span class="toc-item-title">A Night of Crying Together</span>
       </a>
-      <a class="toc-item" data-page="31" onclick="goToPage(31); closeTOC();">
+      <a class="toc-item" data-page="32" onclick="goToPage(32); closeTOC();">
         <span class="toc-item-number">26</span>
         <span class="toc-item-title">The Distance</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="32" onclick="goToPage(32); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="33" onclick="goToPage(33); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (VI)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="33" onclick="goToPage(33); closeTOC();">
+      <a class="toc-item" data-page="34" onclick="goToPage(34); closeTOC();">
         <span class="toc-item-number">27</span>
         <span class="toc-item-title">Anupam's Shutdown</span>
       </a>
-      <a class="toc-item" data-page="34" onclick="goToPage(34); closeTOC();">
+      <a class="toc-item" data-page="35" onclick="goToPage(35); closeTOC();">
         <span class="toc-item-number">28</span>
         <span class="toc-item-title">Riya Breaks</span>
       </a>
-      <a class="toc-item" data-page="35" onclick="goToPage(35); closeTOC();">
+      <a class="toc-item" data-page="36" onclick="goToPage(36); closeTOC();">
         <span class="toc-item-number">29</span>
         <span class="toc-item-title">Manish Comes</span>
       </a>
-      <a class="toc-item" data-page="36" onclick="goToPage(36); closeTOC();">
+      <a class="toc-item" data-page="37" onclick="goToPage(37); closeTOC();">
         <span class="toc-item-number">30</span>
         <span class="toc-item-title">He Goes to Her</span>
       </a>
-      <a class="toc-item" data-page="37" onclick="goToPage(37); closeTOC();">
+      <a class="toc-item" data-page="38" onclick="goToPage(38); closeTOC();">
         <span class="toc-item-number">31</span>
         <span class="toc-item-title">The Kiss</span>
       </a>
@@ -877,62 +1159,62 @@ gtag('config', 'G-TDJBQG8VKC');
     <!-- PART FIVE -->
     <div class="toc-part">
       <div class="toc-part-title">Part Five — Together Against Everything</div>
-      <a class="toc-item" data-page="38" onclick="goToPage(38); closeTOC();">
+      <a class="toc-item" data-page="39" onclick="goToPage(39); closeTOC();">
         <span class="toc-item-number">32</span>
         <span class="toc-item-title">Together Again</span>
       </a>
-      <a class="toc-item" data-page="39" onclick="goToPage(39); closeTOC();">
+      <a class="toc-item" data-page="40" onclick="goToPage(40); closeTOC();">
         <span class="toc-item-number">33</span>
         <span class="toc-item-title">Taking Care</span>
       </a>
-      <a class="toc-item" data-page="40" onclick="goToPage(40); closeTOC();">
+      <a class="toc-item" data-page="41" onclick="goToPage(41); closeTOC();">
         <span class="toc-item-number">34</span>
         <span class="toc-item-title">The Walk</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="41" onclick="goToPage(41); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="42" onclick="goToPage(42); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (VII)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="42" onclick="goToPage(42); closeTOC();">
+      <a class="toc-item" data-page="43" onclick="goToPage(43); closeTOC();">
         <span class="toc-item-number">35</span>
         <span class="toc-item-title">The Families</span>
       </a>
-      <a class="toc-item" data-page="43" onclick="goToPage(43); closeTOC();">
+      <a class="toc-item" data-page="44" onclick="goToPage(44); closeTOC();">
         <span class="toc-item-number">36</span>
         <span class="toc-item-title">The Three Weeks</span>
       </a>
-      <a class="toc-item" data-page="44" onclick="goToPage(44); closeTOC();">
+      <a class="toc-item" data-page="45" onclick="goToPage(45); closeTOC();">
         <span class="toc-item-number">37</span>
         <span class="toc-item-title">Before She Goes In</span>
       </a>
-      <a class="toc-item" data-page="45" onclick="goToPage(45); closeTOC();">
+      <a class="toc-item" data-page="46" onclick="goToPage(46); closeTOC();">
         <span class="toc-item-number">38</span>
         <span class="toc-item-title">The Waiting Room</span>
       </a>
-      <a class="toc-item" data-page="46" onclick="goToPage(46); closeTOC();">
+      <a class="toc-item" data-page="47" onclick="goToPage(47); closeTOC();">
         <span class="toc-item-number">39</span>
         <span class="toc-item-title">The Surgeon's Words</span>
       </a>
-      <a class="toc-item" data-page="47" onclick="goToPage(47); closeTOC();">
+      <a class="toc-item" data-page="48" onclick="goToPage(48); closeTOC();">
         <span class="toc-item-number">40</span>
         <span class="toc-item-title">She Opens Her Eyes</span>
       </a>
-      <a class="toc-item" data-page="48" onclick="goToPage(48); closeTOC();">
+      <a class="toc-item" data-page="49" onclick="goToPage(49); closeTOC();">
         <span class="toc-item-number">41</span>
         <span class="toc-item-title">The Cry That Healed</span>
       </a>
-      <a class="toc-item" data-page="49" onclick="goToPage(49); closeTOC();">
+      <a class="toc-item" data-page="50" onclick="goToPage(50); closeTOC();">
         <span class="toc-item-number">42</span>
         <span class="toc-item-title">The Letter</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item toc-item-letter" data-page="50" onclick="goToPage(50); closeTOC();">
+      <a class="toc-item toc-item-letter" data-page="51" onclick="goToPage(51); closeTOC();">
         <span class="toc-item-number">✉</span>
         <span class="toc-item-title">Letter to Aditya (VIII — The Final Letter)</span>
         <span class="toc-item-icon">💌</span>
       </a>
-      <a class="toc-item" data-page="51" onclick="goToPage(51); closeTOC();">
+      <a class="toc-item" data-page="52" onclick="goToPage(52); closeTOC();">
         <span class="toc-item-number">43</span>
         <span class="toc-item-title">The Second Cup</span>
         <span class="toc-item-icon">☕</span>
@@ -945,74 +1227,82 @@ gtag('config', 'G-TDJBQG8VKC');
 <!-- ============================================
      BOOK CONTENT
      ============================================ -->
-<div id="startScreen" style="
-position:fixed;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:9999;
-flex-direction:column;
-color:#fff;
-overflow:hidden;
-background: radial-gradient(circle at 50% 50%, #1A1410, #0f0b08);
-animation: bgMove 12s ease-in-out infinite alternate;
-">
+<div id="startScreen" class="cover" role="dialog" aria-label="The Second Cup — a novel by Anupam">
+  <div class="cover-sky"></div>
+  <div class="cover-moon"></div>
+  <canvas id="coverFx" class="cover-layer" aria-hidden="true"></canvas>
+  <svg id="coverCity" class="cover-city" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="cover-track" aria-hidden="true"><div class="cover-train" id="coverTrain"></div></div>
+  <div class="cover-glow"></div>
+  <div class="cover-vignette"></div>
 
-  <h1 id="titleText" style="
-  font-family:var(--font-display);
-  font-size:2.4rem;
-  margin-bottom:20px;
-  opacity:0;
-  transform:translateY(20px);
-  transition:all 1.2s ease;
-  ">
-    The Second Cup
-  </h1>
+  <div class="cover-center">
+    <svg class="cups" viewBox="0 0 360 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="cupBody" x1="0" x2="1">
+          <stop offset="0" stop-color="#d8cbb4"/><stop offset="0.35" stop-color="#fbf5ea"/><stop offset="0.7" stop-color="#efe5d4"/><stop offset="1" stop-color="#c4b59c"/>
+        </linearGradient>
+        <radialGradient id="teaSurface" cx="0.45" cy="0.4" r="0.7">
+          <stop offset="0" stop-color="#a8692f"/><stop offset="0.7" stop-color="#6d3c18"/><stop offset="1" stop-color="#4a2810"/>
+        </radialGradient>
+        <radialGradient id="cupGlow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stop-color="rgba(255,200,130,0.45)"/><stop offset="1" stop-color="rgba(255,200,130,0)"/>
+        </radialGradient>
+        <filter id="steamBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+      </defs>
+      <ellipse cx="180" cy="214" rx="170" ry="34" fill="url(#cupGlow)"/>
 
-  <p id="quoteText" style="
-  max-width:420px;
-  text-align:center;
-  font-family:var(--font-body);
-  font-size:1rem;
-  line-height:1.7;
-  color:rgba(255,255,255,0.7);
-  margin-bottom:40px;
-  font-style:italic;
-  opacity:0;
-  transform:translateY(20px);
-  transition:all 1.5s ease;
-  ">
-    Some stories don’t begin with a moment —<br>
-    they begin with a silence you didn’t notice.
-  </p>
+      <!-- steam -->
+      <g filter="url(#steamBlur)">
+        <path class="steam l1" pathLength="100" d="M120,132 C106,112 134,98 120,78 C106,58 132,46 122,24"/>
+        <path class="steam l2" pathLength="100" d="M106,134 C96,116 118,104 106,86 C96,70 114,58 104,42"/>
+        <path class="steam r1" pathLength="100" d="M240,132 C254,112 226,98 240,78 C254,58 228,46 238,24"/>
+        <path class="steam r2" pathLength="100" d="M254,134 C264,116 242,104 254,86 C264,70 246,58 256,42"/>
+        <path class="meet" pathLength="100" d="M132,132 C152,118 136,100 156,86 C174,74 166,56 180,38"/>
+        <path class="meet" pathLength="100" d="M228,132 C208,118 224,100 204,86 C186,74 194,56 180,38"/>
+      </g>
+      <g class="spark"><path d="M180,30 L182.2,36 L188,38 L182.2,40 L180,46 L177.8,40 L172,38 L177.8,36 Z" fill="#ffe9b8"/><circle cx="180" cy="38" r="9" fill="rgba(255,226,170,0.25)"/></g>
 
-  <button id="startBtn" onclick="enterBook()" style="
-  padding:12px 22px;
-  border:none;
-  background:var(--accent-gold);
-  cursor:pointer;
-  border-radius:10px;
-  font-family:var(--font-body);
-  font-size:0.85rem;
-  opacity:0;
-  transform:translateY(20px);
-  transition:all 1.5s ease;
-  ">
-    Start Reading
-  </button>
+      <!-- the first cup: years of mornings -->
+      <g class="cup cup-left">
+        <ellipse cx="120" cy="212" rx="58" ry="9" fill="#e6dac6"/><ellipse cx="120" cy="210" rx="44" ry="5.5" fill="#cdbfa6"/>
+        <path d="M158,152 C184,150 184,190 150,192" fill="none" stroke="#e7dcc9" stroke-width="7" stroke-linecap="round"/>
+        <path d="M80,140 L160,140 C158,175 152,200 142,208 L98,208 C88,200 82,175 80,140 Z" fill="url(#cupBody)"/>
+        <path d="M90,170 C92,186 96,196 102,202" stroke="rgba(120,74,30,0.22)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="120" cy="140" rx="40" ry="7" fill="#f8f1e4" stroke="#7d9bb8" stroke-width="2.2"/>
+        <ellipse cx="120" cy="141" rx="35" ry="5" fill="url(#teaSurface)"/>
+      </g>
+      <!-- the second cup: waiting -->
+      <g class="cup cup-right">
+        <ellipse cx="240" cy="212" rx="58" ry="9" fill="#e6dac6"/><ellipse cx="240" cy="210" rx="44" ry="5.5" fill="#cdbfa6"/>
+        <path d="M202,152 C176,150 176,190 210,192" fill="none" stroke="#e7dcc9" stroke-width="7" stroke-linecap="round"/>
+        <path d="M200,140 L280,140 C278,175 272,200 262,208 L218,208 C208,200 202,175 200,140 Z" fill="url(#cupBody)"/>
+        <ellipse cx="240" cy="140" rx="40" ry="7" fill="#f8f1e4" stroke="#7d9bb8" stroke-width="2.2"/>
+        <ellipse class="tea-right" cx="240" cy="141" rx="35" ry="5" fill="url(#teaSurface)"/>
+      </g>
+    </svg>
 
-  <p id="subText" style="
-  margin-top:20px;
-  font-size:0.7rem;
-  color:rgba(255,255,255,0.4);
-  font-family:var(--font-body);
-  opacity:0;
-  transition:all 2s ease;
-  ">
-    A quiet story. Read slowly.
-  </p>
+    <div class="cover-kicker">A Novel</div>
+    <h1 id="titleText" class="cover-title">The Second Cup</h1>
+    <div class="cover-rule"><span></span>☕<span></span></div>
+    <p id="quoteText" class="cover-quote">Some stories don’t begin with a moment —<br>they begin with a silence you didn’t notice.</p>
 
+    <div class="cover-actions">
+      <button id="startBtn" class="cover-btn primary" onclick="enterBook(false)">Begin the story</button>
+      <button id="resumeBtn" class="cover-btn ghost" hidden onclick="enterBook(true)">Continue reading<span class="resume-where" id="resumeWhere"></span></button>
+    </div>
+
+    <div class="cover-mood" id="coverMood">
+      <span class="cover-mood-label">Read it with</span>
+      <button class="mood-chip" data-sound="auto" title="The sound follows the story: rain when it rains, trains when they ride">✦ Living sound</button>
+      <button class="mood-chip" data-sound="rain">🌧️ Rain</button>
+      <button class="mood-chip" data-sound="train">🚂 Train</button>
+      <button class="mood-chip" data-sound="calm">🌙 Calm</button>
+      <button class="mood-chip active" data-sound="off">Silence</button>
+    </div>
+    <p id="subText" class="cover-sub">A quiet story by Anupam &nbsp;·&nbsp; read slowly &nbsp;·&nbsp; headphones recommended</p>
+  </div>
+  <div class="cover-whiteout"></div>
 </div>
 <div class="book-wrapper" id="bookWrapper">
   <div class="pages-container" id="pagesContainer">
@@ -12338,11 +12628,7 @@ window.addEventListener('scroll', () => {
   document.getElementById('progressText').innerText = progress + "%";
 });
 </script>
-<script>
-function enterBook() {
-  document.getElementById("startScreen").style.display = "none";
-}
-</script>
+
 <div style="position:fixed; bottom:20px; right:20px; z-index:9999;">
   <button onclick="shareBook()" 
     style="background:#fff; padding:10px 14px; border-radius:8px; border:none; cursor:pointer;">
@@ -12356,138 +12642,13 @@ function shareBook() {
   alert("Link copied!");
 }
 </script>
-<script>
-window.addEventListener('load', () => {
-  const savedPage = localStorage.getItem("lastPage");
-  if (savedPage) {
-    goToPage(parseInt(savedPage));
-  }
-});
-</script>
-<div id="resumePopup" style="
-position:fixed;
-inset:0;
-background:rgba(0,0,0,0.6);
-display:none;
-align-items:center;
-justify-content:center;
-z-index:9999;
-">
 
-  <div style="
-  background:var(--page-cream);
-  padding:30px;
-  border-radius:12px;
-  text-align:center;
-  max-width:300px;
-  box-shadow:0 10px 40px rgba(0,0,0,0.3);
-  ">
 
-    <p style="font-family:var(--font-body); margin-bottom:20px;">
-      Continue from where you left?
-    </p>
 
-    <button onclick="resumeReading()" style="
-    padding:10px 16px;
-    margin:5px;
-    background:var(--accent-gold);
-    border:none;
-    border-radius:6px;
-    cursor:pointer;">
-      Resume
-    </button>
 
-    <button onclick="startFresh()" style="
-    padding:10px 16px;
-    margin:5px;
-    background:#ccc;
-    border:none;
-    border-radius:6px;
-    cursor:pointer;">
-      Start Over
-    </button>
 
-  </div>
-</div>
-<script>
-let savedPageGlobal = null;
 
-window.addEventListener('load', () => {
-  const savedPage = localStorage.getItem("lastPage");
 
-  if (savedPage && parseInt(savedPage) > 1) {
-    savedPageGlobal = parseInt(savedPage);
-    document.getElementById("resumePopup").style.display = "flex";
-  }
-});
-
-function resumeReading() {
-  if (savedPageGlobal) {
-    goToPage(savedPageGlobal);
-  }
-  document.getElementById("resumePopup").style.display = "none";
-}
-
-function startFresh() {
-  localStorage.removeItem("lastPage");
-  document.getElementById("resumePopup").style.display = "none";
-}
-</script>
-<script>
-window.addEventListener('load', () => {
-
-  setTimeout(() => {
-    document.getElementById("titleText").style.opacity = "1";
-    document.getElementById("titleText").style.transform = "translateY(0)";
-  }, 300);
-
-  setTimeout(() => {
-    document.getElementById("quoteText").style.opacity = "1";
-    document.getElementById("quoteText").style.transform = "translateY(0)";
-  }, 1000);
-
-  setTimeout(() => {
-    document.getElementById("startBtn").style.opacity = "1";
-    document.getElementById("startBtn").style.transform = "translateY(0)";
-  }, 1700);
-
-  setTimeout(() => {
-    document.getElementById("subText").style.opacity = "1";
-  }, 2300);
-
-});
-</script>
-<style>
-@keyframes bgMove {
-  0% { background-position: center; }
-  100% { background-position: 55% 45%; }
-}
-</style>
-
-<script>
-window.addEventListener('load', () => {
-
-  setTimeout(() => {
-    document.getElementById("titleText").style.opacity = "1";
-    document.getElementById("titleText").style.transform = "translateY(0)";
-  }, 300);
-
-  setTimeout(() => {
-    document.getElementById("quoteText").style.opacity = "1";
-    document.getElementById("quoteText").style.transform = "translateY(0)";
-  }, 1000);
-
-  setTimeout(() => {
-    document.getElementById("startBtn").style.opacity = "1";
-    document.getElementById("startBtn").style.transform = "translateY(0)";
-  }, 1700);
-
-  setTimeout(() => {
-    document.getElementById("subText").style.opacity = "1";
-  }, 2300);
-
-});
-</script>
 <div style="
 position:fixed;
 top:80px;
@@ -12562,37 +12723,489 @@ function stopSound() {
 }
 
 </style>
-.page-group {
-  transition: transform 0.6s ease, opacity 0.6s ease;
-  transform-origin: left center;
-}
+<script id="second-cup-experience-js">
+(function () {
+  'use strict';
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOBILE = window.innerWidth < 768 || ('ontouchstart' in window);
+  var DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 1.25 : 1.5);
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function $(id) { return document.getElementById(id); }
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
-.page-group.flip-out {
-  transform: rotateY(-90deg);
-  opacity: 0;
-}
+  /* ---------- small fixes to the existing reader ---------- */
+  if (typeof chapterNames !== 'undefined' && chapterNames.length === totalPageGroups - 1) {
+    chapterNames.unshift({ label: 'Preface — Before the Story Begins', short: 'Preface' });
+  }
+  document.querySelectorAll('div[style*="bottom:20px"]').forEach(function (d) { d.classList.add('float-btn'); });
 
-.page-group.flip-in {
-  transform: rotateY(0deg);
-  opacity: 1;
-}
-/* MOBILE PERFORMANCE FIX */
-@media (max-width: 768px) {
+  /* =========================================================
+     SOUND — crossfading ambience, optionally following the story
+     ========================================================= */
+  var TRACKS = { rain: 'rain.mp3', train: 'train.mp3', calm: 'calm.mp3' };
+  var audio = {}, playing = null, soundMode = localStorage.getItem('ambience') || 'off', unlocked = false;
+  function getAudio(name) {
+    if (!audio[name]) { var a = new Audio(TRACKS[name]); a.loop = true; a.volume = 0; a.preload = 'none'; audio[name] = a; }
+    return audio[name];
+  }
+  function fade(a, to, ms, done) {
+    var from = a.volume, t0 = performance.now();
+    clearInterval(a._fade);
+    a._fade = setInterval(function () {
+      var k = Math.min(1, (performance.now() - t0) / ms);
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+      if (k >= 1) { clearInterval(a._fade); if (done) done(); }
+    }, 40);
+  }
+  function playTrack(name) {
+    if (playing === name) return;
+    if (playing) { var old = audio[playing]; fade(old, 0, 1600, function () { old.pause(); }); }
+    playing = name || null;
+    if (!name || !unlocked) return;
+    var a = getAudio(name);
+    var p = a.play(); if (p && p.catch) p.catch(function () {});
+    fade(a, name === 'train' ? 0.32 : 0.42, 2200);
+  }
+  function soundForMood(m) { return MOODS[m] ? MOODS[m].sound : 'calm'; }
+  function setSound(mode) {
+    soundMode = mode; localStorage.setItem('ambience', mode);
+    unlocked = true;
+    if (mode === 'off') playTrack(null);
+    else if (mode === 'auto') playTrack(soundForMood(currentMood || 'home'));
+    else playTrack(mode);
+    document.querySelectorAll('[data-sound]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-sound') === mode); });
+  }
+  // keep the old global API working for the side buttons
+  window.playSound = function (type) { setSound(type); };
+  window.stopSound = function () { setSound('off'); };
 
-  .page-group {
-    transition: none !important;
-    transform: none !important;
+  // restyle the existing sound buttons into a dock
+  var firstSoundBtn = document.querySelector('.sound-btn');
+  if (firstSoundBtn) {
+    var dock = firstSoundBtn.parentElement; dock.id = 'soundDock';
+    dock.querySelectorAll('.sound-btn').forEach(function (b) {
+      var oc = b.getAttribute('onclick') || '';
+      var m = oc.match(/playSound\('(\w+)'\)/); b.setAttribute('data-sound', m ? m[1] : 'off');
+    });
+    var living = document.createElement('button');
+    living.className = 'sound-btn'; living.setAttribute('data-sound', 'auto'); living.textContent = '✦ Living';
+    living.title = 'Sound that follows the story';
+    living.onclick = function () { setSound('auto'); };
+    dock.insertBefore(living, dock.firstChild);
+    var toggle = document.createElement('button');
+    toggle.className = 'sound-btn dock-toggle'; toggle.textContent = '♪'; toggle.setAttribute('aria-label', 'Ambience');
+    toggle.onclick = function () { dock.classList.toggle('open'); };
+    dock.insertBefore(toggle, dock.firstChild);
+  }
+  document.querySelectorAll('#coverMood .mood-chip').forEach(function (b) {
+    b.addEventListener('click', function () { setSound(b.getAttribute('data-sound')); });
+  });
+  document.querySelectorAll('[data-sound]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-sound') === soundMode); });
+
+  // a soft, synthesized page-turn rustle (only when ambience is on)
+  var actx = null;
+  function pageRustle() {
+    if (soundMode === 'off' || !unlocked) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var len = 0.35, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) { var t = i / d.length; d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.2) * Math.sin(Math.PI * Math.min(1, t * 6)); }
+      var src = actx.createBufferSource(); src.buffer = buf;
+      var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.7;
+      var g = actx.createGain(); g.gain.value = 0.07;
+      src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start();
+    } catch (e) {}
   }
 
-  .page-group.flip-out,
-  .page-group.flip-in {
-    transform: none !important;
-    opacity: 1 !important;
+  /* =========================================================
+     MOODS — every chapter has a sky of its own
+     ========================================================= */
+  var MOODS = {
+    rain:     { sound: 'rain',  fx: 'rain',   label: '🌧️  Monsoon over Mumbai',
+                bg: 'radial-gradient(ellipse at 50% 0%, rgba(120,150,180,0.18), transparent 60%), linear-gradient(180deg,#0a1119 0%,#141e29 60%,#1b2530 100%)' },
+    train:    { sound: 'train', fx: 'train',  label: '🚂  The 7:42 Virar local',
+                bg: 'radial-gradient(ellipse at 50% 100%, rgba(255,160,80,0.16), transparent 60%), linear-gradient(180deg,#100b08 0%,#1f150e 100%)' },
+    night:    { sound: 'calm',  fx: 'stars',  label: '🌙  Virar, after midnight',
+                bg: 'radial-gradient(ellipse at 80% 10%, rgba(200,210,255,0.10), transparent 50%), linear-gradient(180deg,#04060d 0%,#0d1224 65%,#191731 100%)' },
+    neem:     { sound: 'calm',  fx: 'leaves', label: '🌿  Under the Neem tree',
+                bg: 'radial-gradient(ellipse at 25% 15%, rgba(170,190,90,0.20), transparent 55%), linear-gradient(180deg,#0c120a 0%,#172010 100%)' },
+    home:     { sound: 'calm',  fx: 'motes',  label: '☕  A small kitchen in Virar',
+                bg: 'radial-gradient(ellipse at 50% 15%, rgba(255,170,90,0.17), transparent 60%), linear-gradient(180deg,#19110b 0%,#231710 100%)' },
+    letter:   { sound: 'calm',  fx: 'embers', label: '✉️  A letter to Aditya',
+                bg: 'radial-gradient(ellipse at 50% 30%, rgba(255,140,100,0.15), transparent 60%), linear-gradient(180deg,#190e0d 0%,#221412 100%)' },
+    hospital: { sound: 'calm',  fx: 'ecg',    label: '🏥  Kokilaben, third floor',
+                bg: 'radial-gradient(ellipse at 50% 0%, rgba(160,220,230,0.10), transparent 60%), linear-gradient(180deg,#0b1317 0%,#112027 60%,#15252b 100%)' },
+    sorrow:   { sound: 'rain',  fx: 'ash',    label: '🕯️  The long quiet',
+                bg: 'linear-gradient(180deg,#060709 0%,#0e1014 100%)' },
+    dawn:     { sound: 'calm',  fx: 'motes',  label: '🌅  First light',
+                bg: 'linear-gradient(180deg,#171230 0%,#3e2538 40%,#9c5236 82%,#d99055 100%)' }
+  };
+  var ICON_MOOD = {
+    '🌧️': 'rain', '☂️': 'rain', '💧': 'rain', '🌊': 'rain',
+    '🚂': 'train', '🚶': 'home',
+    '🌙': 'night', '⏳': 'night', '👁️': 'night',
+    '🌿': 'neem', '🍃': 'neem', '🌱': 'neem',
+    '☕': 'home', '🏠': 'home', '🍳': 'home', '📖': 'home', '🍽️': 'home', '🔑': 'home', '📚': 'home', '⏰': 'home',
+    '💌': 'letter', '✉️': 'letter',
+    '🏥': 'hospital', '⚕️': 'hospital', '📱': 'hospital',
+    '💔': 'sorrow', '🖤': 'sorrow', '🕯️': 'sorrow', '🔥': 'sorrow',
+    '🌅': 'dawn'
+  };
+  // a few chapters deserve a hand-picked sky
+  var OVERRIDE = {};
+  var groups = document.querySelectorAll('.page-group');
+  groups.forEach(function (g, i) {
+    var t = (g.querySelector('.chapter-title') || {}).textContent || '';
+    if (/Mumbai Rain/i.test(t)) OVERRIDE[i + 1] = 'rain';
+    if (/Second Cup/i.test(t) && i === groups.length - 1) OVERRIDE[i + 1] = 'dawn';
+    if (/Waiting Room|Surgeon/i.test(t)) OVERRIDE[i + 1] = 'hospital';
+  });
+  function moodOf(n) {
+    if (OVERRIDE[n]) return OVERRIDE[n];
+    var g = groups[n - 1]; if (!g) return 'home';
+    var icons = g.querySelectorAll('.chapter-divider-icon, .part-icon');
+    for (var i = 0; i < icons.length; i++) { var m = ICON_MOOD[icons[i].textContent.trim()]; if (m) return m; }
+    return 'home';
   }
 
-}
+  /* ---------- atmosphere layer ---------- */
+  var atmos = document.createElement('div'); atmos.id = 'atmos'; atmos.setAttribute('aria-hidden', 'true');
+  atmos.innerHTML = '<div class="tint"></div><div class="tint"></div><div class="lamp"></div><canvas></canvas>';
+  document.body.insertBefore(atmos, document.body.firstChild);
+  var tints = atmos.querySelectorAll('.tint'), tintIdx = 0;
+  var canvas = atmos.querySelector('canvas'), ctx = canvas.getContext('2d');
+  var W = 0, H = 0;
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    [canvas, coverCanvas].forEach(function (c) { if (!c) return; c.width = W * DPR; c.height = H * DPR; c.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); });
+  }
+  var toast = document.createElement('div'); toast.className = 'mood-toast'; document.body.appendChild(toast);
+  var toastTimer;
+  var currentMood = null, fxType = null, particles = [], fxAlpha = 0, fxTarget = 1, pendingFx = null;
 
+  function applyMood(n, quiet) {
+    var m = moodOf(n);
+    if (m === currentMood) return;
+    currentMood = m;
+    var cfg = MOODS[m];
+    tintIdx = 1 - tintIdx;
+    tints[tintIdx].style.background = cfg.bg;
+    tints[tintIdx].classList.add('on'); tints[1 - tintIdx].classList.remove('on');
+    atmos.className = 'm-' + m;
+    pendingFx = cfg.fx; fxTarget = 0;
+    if (soundMode === 'auto') playTrack(cfg.sound);
+    if (!quiet) {
+      toast.textContent = cfg.label; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3200);
+    }
+  }
 
+  /* ---------- particle effects ---------- */
+  function scaleCount(n) { return Math.round(n * (MOBILE ? 0.4 : 1) * Math.min(1.4, (W * H) / (1440 * 900))); }
+  function initFx(type) {
+    fxType = type; particles = [];
+    var i;
+    if (type === 'rain') for (i = 0; i < scaleCount(260); i++) particles.push({ x: rand(0, W), y: rand(-H, H), l: rand(10, 24), v: rand(9, 16), a: rand(0.12, 0.35) });
+    if (type === 'stars') for (i = 0; i < scaleCount(170); i++) particles.push({ x: rand(0, W), y: rand(0, H), r: rand(0.4, 1.6), p: rand(0, 6.28), s: rand(0.005, 0.03) });
+    if (type === 'leaves') for (i = 0; i < scaleCount(28); i++) particles.push(newLeaf(true));
+    if (type === 'motes' || type === 'embers') for (i = 0; i < scaleCount(type === 'motes' ? 70 : 34); i++) particles.push(newMote(true));
+    if (type === 'ash') for (i = 0; i < scaleCount(80); i++) particles.push({ x: rand(0, W), y: rand(0, H), r: rand(0.6, 1.8), v: rand(0.15, 0.45), d: rand(-0.2, 0.2), a: rand(0.08, 0.25) });
+    if (type === 'train') { particles = []; trainTimer = 0; }
+    if (type === 'ecg') { ecgX = 0; ecgPts = []; }
+  }
+  function newLeaf(anywhere) { return { x: rand(0, W), y: anywhere ? rand(-H, H) : rand(-60, -20), s: rand(7, 13), v: rand(0.5, 1.2), rot: rand(0, 6.28), vr: rand(-0.02, 0.02), sw: rand(0, 6.28), hue: rand(78, 108), l: rand(28, 42), a: rand(0.35, 0.75) }; }
+  function newMote(anywhere) { return { x: rand(0, W), y: anywhere ? rand(0, H) : H + 10, r: rand(0.8, 2.6), v: rand(0.12, 0.45), sw: rand(0, 6.28), a: rand(0.15, 0.55) }; }
+  var trainTimer = 0, ecgX = 0, ecgPts = [], shoot = null;
+
+  function ecgY(t) { // one heartbeat every 160px
+    var p = t % 160, base = H * 0.82;
+    if (p < 60) return base;
+    if (p < 70) return base - (p - 60) * 0.8;
+    if (p < 76) return base - 8 + (p - 70) * 5;
+    if (p < 82) return base + 22 - (p - 76) * 12;
+    if (p < 90) return base - 50 + (p - 82) * 8;
+    if (p < 110) return base + 14 - (p - 90) * 0.7;
+    if (p < 130) return base - Math.sin((p - 110) / 20 * Math.PI) * 9;
+    return base;
+  }
+
+  function drawFx(c) {
+    c.clearRect(0, 0, W, H);
+    c.globalAlpha = fxAlpha;
+    var i, p;
+    if (fxType === 'rain') {
+      c.strokeStyle = 'rgba(190,210,235,1)'; c.lineWidth = 1;
+      for (i = 0; i < particles.length; i++) { p = particles[i];
+        c.globalAlpha = fxAlpha * p.a; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.l * 0.18, p.y + p.l); c.stroke();
+        p.y += p.v; p.x -= p.v * 0.18;
+        if (p.y > H) { p.y = rand(-60, -10); p.x = rand(0, W + 60); }
+      }
+    } else if (fxType === 'stars') {
+      for (i = 0; i < particles.length; i++) { p = particles[i]; p.p += p.s;
+        c.globalAlpha = fxAlpha * (0.35 + 0.65 * Math.abs(Math.sin(p.p)));
+        c.fillStyle = '#e9ecff'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); }
+      if (!shoot && Math.random() < 0.003) shoot = { x: rand(W * 0.2, W), y: rand(0, H * 0.4), life: 1 };
+      if (shoot) { var g = c.createLinearGradient(shoot.x, shoot.y, shoot.x + 120, shoot.y - 40);
+        g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        c.globalAlpha = fxAlpha * shoot.life; c.strokeStyle = g; c.lineWidth = 1.4; c.beginPath(); c.moveTo(shoot.x, shoot.y); c.lineTo(shoot.x + 120, shoot.y - 40); c.stroke();
+        shoot.x -= 9; shoot.y += 3; shoot.life -= 0.02; if (shoot.life <= 0) shoot = null; }
+    } else if (fxType === 'leaves') {
+      for (i = 0; i < particles.length; i++) { p = particles[i];
+        p.sw += 0.02; p.y += p.v; p.x += Math.sin(p.sw) * 0.8; p.rot += p.vr + Math.sin(p.sw) * 0.01;
+        if (p.y > H + 30) particles[i] = newLeaf(false);
+        c.save(); c.translate(p.x, p.y); c.rotate(p.rot); c.globalAlpha = fxAlpha * p.a;
+        c.fillStyle = 'hsl(' + p.hue + ',45%,' + p.l + '%)';
+        c.beginPath(); c.moveTo(-p.s, 0); c.quadraticCurveTo(0, -p.s * 0.42, p.s, 0); c.quadraticCurveTo(0, p.s * 0.42, -p.s, 0); c.fill();
+        c.strokeStyle = 'rgba(20,30,10,0.4)'; c.lineWidth = 0.6; c.beginPath(); c.moveTo(-p.s, 0); c.lineTo(p.s, 0); c.stroke();
+        c.restore(); }
+    } else if (fxType === 'motes' || fxType === 'embers') {
+      var col = fxType === 'motes' ? '255,214,150' : '255,150,90';
+      for (i = 0; i < particles.length; i++) { p = particles[i];
+        p.sw += 0.01; p.y -= p.v * (fxType === 'embers' ? 1.6 : 1); p.x += Math.sin(p.sw) * 0.3;
+        if (p.y < -10) particles[i] = newMote(false);
+        var flick = fxType === 'embers' ? (0.6 + 0.4 * Math.sin(p.sw * 7)) : 1;
+        c.globalAlpha = fxAlpha * p.a * flick;
+        var rg = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        rg.addColorStop(0, 'rgba(' + col + ',1)'); rg.addColorStop(1, 'rgba(' + col + ',0)');
+        c.fillStyle = rg; c.beginPath(); c.arc(p.x, p.y, p.r * 4, 0, 6.28); c.fill(); }
+    } else if (fxType === 'ash') {
+      c.fillStyle = '#c9ccd3';
+      for (i = 0; i < particles.length; i++) { p = particles[i];
+        p.y += p.v; p.x += p.d; if (p.y > H) { p.y = -5; p.x = rand(0, W); }
+        c.globalAlpha = fxAlpha * p.a; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 6.28); c.fill(); }
+    } else if (fxType === 'train') {
+      // windows of a passing night train sweep across, now and then
+      trainTimer--;
+      if (trainTimer <= 0 && particles.length === 0) {
+        var y = rand(H * 0.25, H * 0.8), sp = rand(14, 22), n = 34;
+        for (i = 0; i < n; i++) particles.push({ x: W + i * 46 + (i % 8 === 7 ? 40 : 0), y: y, v: sp, w: 26, h: 14 });
+        trainTimer = rand(260, 520);
+      }
+      for (i = particles.length - 1; i >= 0; i--) { p = particles[i]; p.x -= p.v;
+        c.globalAlpha = fxAlpha * 0.32; c.fillStyle = '#ffcf8a';
+        c.shadowColor = 'rgba(255,190,110,0.9)'; c.shadowBlur = 18;
+        c.fillRect(p.x, p.y, p.w, p.h);
+        if (p.x < -60) particles.splice(i, 1); }
+      c.shadowBlur = 0;
+    } else if (fxType === 'ecg') {
+      ecgX += 2.2; ecgPts.push([ecgX % (W + 40), ecgY(ecgX)]);
+      if (ecgPts.length > 260) ecgPts.shift();
+      c.lineWidth = 1.6; c.lineJoin = 'round';
+      for (i = 1; i < ecgPts.length; i++) {
+        if (ecgPts[i][0] < ecgPts[i - 1][0]) continue;
+        c.globalAlpha = fxAlpha * 0.55 * (i / ecgPts.length);
+        c.strokeStyle = '#8fe3d6'; c.beginPath(); c.moveTo(ecgPts[i - 1][0], ecgPts[i - 1][1]); c.lineTo(ecgPts[i][0], ecgPts[i][1]); c.stroke();
+      }
+      var last = ecgPts[ecgPts.length - 1];
+      if (last) { c.globalAlpha = fxAlpha; c.fillStyle = '#d6fff7'; c.shadowColor = '#8fe3d6'; c.shadowBlur = 14; c.beginPath(); c.arc(last[0], last[1], 2.4, 0, 6.28); c.fill(); c.shadowBlur = 0; }
+    }
+    c.globalAlpha = 1;
+  }
+
+  function loop() {
+    if (pendingFx !== null) {
+      fxAlpha -= 0.04;
+      if (fxAlpha <= 0) { fxAlpha = 0; initFx(pendingFx); pendingFx = null; fxTarget = 1; }
+    } else if (fxAlpha < fxTarget) fxAlpha = Math.min(fxTarget, fxAlpha + 0.02);
+    if (!document.body.classList.contains('cover-open')) drawFx(ctx);
+    if (coverRunning) drawCover();
+    requestAnimationFrame(loop);
+  }
+
+  /* =========================================================
+     COVER — dusk over Mumbai, two cups, one passing train
+     ========================================================= */
+  var cover = $('startScreen'), coverCanvas = $('coverFx'), cctx = coverCanvas ? coverCanvas.getContext('2d') : null;
+  var coverRunning = !!cover, coverStars = [], coverRain = [], coverMotes = [];
+  if (cover) {
+    document.body.classList.add('cover-open');
+
+    // title, letter by letter
+    var title = $('titleText');
+    var txt = title.textContent.trim(); title.textContent = '';
+    for (var i = 0; i < txt.length; i++) {
+      var s = document.createElement('span'); s.className = 'ch';
+      s.innerHTML = txt[i] === ' ' ? '&nbsp;' : txt[i];
+      s.style.animationDelay = (2.3 + i * 0.075).toFixed(3) + 's';
+      title.appendChild(s);
+    }
+    title.setAttribute('aria-label', txt);
+
+    // skyline
+    var city = $('coverCity');
+    function buildLayer(seedH, fill, winA, density) {
+      var g = svgEl('g', {}), x = -20;
+      while (x < 1620) {
+        var w = rand(38, 120), h = rand(seedH[0], seedH[1]), top = 600 - h;
+        g.appendChild(svgEl('rect', { x: x, y: top, width: w, height: h, fill: fill }));
+        if (Math.random() < 0.3) g.appendChild(svgEl('rect', { x: x + w * 0.2, y: top - 14, width: 18, height: 14, fill: fill })); // water tank
+        if (Math.random() < 0.15) g.appendChild(svgEl('rect', { x: x + w * 0.6, y: top - 34, width: 2, height: 34, fill: fill })); // antenna
+        for (var wy = top + 12; wy < 590; wy += 16) for (var wx = x + 8; wx < x + w - 10; wx += 13) {
+          if (Math.random() < density) {
+            var warm = Math.random() < 0.86;
+            var r = svgEl('rect', { x: wx, y: wy, width: 6, height: 8, fill: warm ? (Math.random() < 0.5 ? '#f3c66b' : '#ffdf9e') : '#a9c7ff', opacity: winA });
+            r.setAttribute('class', Math.random() < 0.12 ? 'win tw' : 'win');
+            r.style.animationDelay = rand(0, 9).toFixed(2) + 's';
+            g.appendChild(r);
+          }
+        }
+        x += w + rand(2, 10);
+      }
+      return g;
+    }
+    if (city) {
+      city.appendChild(buildLayer([160, 330], '#1d1520', 0.45, MOBILE ? 0.06 : 0.09));
+      city.appendChild(buildLayer([90, 260], '#0e0a0d', 0.9, MOBILE ? 0.08 : 0.13));
+      // overhead train wires
+      city.appendChild(svgEl('path', { d: 'M0,470 Q400,500 800,470 T1600,470', stroke: 'rgba(0,0,0,0.6)', 'stroke-width': 1.4, fill: 'none' }));
+      city.appendChild(svgEl('path', { d: 'M0,480 Q400,512 800,480 T1600,480', stroke: 'rgba(0,0,0,0.5)', 'stroke-width': 1, fill: 'none' }));
+    }
+
+    // the local train
+    var trainBox = $('coverTrain');
+    if (trainBox) {
+      var t = svgEl('svg', { viewBox: '0 0 1100 52', width: '1100', height: '52' });
+      for (var cIdx = 0; cIdx < 6; cIdx++) {
+        var cx0 = 10 + cIdx * 180;
+        t.appendChild(svgEl('rect', { x: cx0, y: 6, width: 172, height: 40, rx: cIdx === 0 ? 14 : 4, fill: '#16100c' }));
+        t.appendChild(svgEl('rect', { x: cx0, y: 30, width: 172, height: 3, fill: '#5b1f1a' }));
+        for (var wI = 0; wI < 8; wI++) {
+          var lit = Math.random() < 0.85;
+          var wr = svgEl('rect', { x: cx0 + 12 + wI * 20, y: 12, width: 13, height: 13, rx: 2, fill: lit ? '#ffd58f' : '#3a2a1c', opacity: lit ? 0.95 : 1 });
+          if (lit && Math.random() < 0.2) wr.setAttribute('class', 'tw-light');
+          t.appendChild(wr);
+        }
+      }
+      t.appendChild(svgEl('circle', { cx: 16, cy: 38, r: 3.5, fill: '#fff4d0' }));
+      trainBox.appendChild(t);
+    }
+
+    // stars, drizzle and warm dust for the cover canvas
+    for (var k = 0; k < (MOBILE ? 70 : 140); k++) coverStars.push({ x: Math.random(), y: Math.random() * 0.45, r: rand(0.3, 1.3), p: rand(0, 6.28), s: rand(0.005, 0.02) });
+    for (k = 0; k < (MOBILE ? 60 : 130); k++) coverRain.push({ x: Math.random(), y: Math.random(), l: rand(8, 18), v: rand(0.006, 0.011), a: rand(0.05, 0.16) });
+    for (k = 0; k < (MOBILE ? 18 : 36); k++) coverMotes.push({ a0: rand(0, 6.28), rad: rand(60, 260), v: rand(0.0008, 0.002), y: rand(0, 1), vy: rand(0.0005, 0.0013), r: rand(0.8, 2.2), al: rand(0.2, 0.6) });
+
+    // resume
+    var saved = parseInt(localStorage.getItem('lastPage'), 10);
+    if (saved > 1 && saved <= totalPageGroups) {
+      var rb = $('resumeBtn'); rb.hidden = false;
+      var nm = chapterNames[saved - 1]; $('resumeWhere').textContent = nm ? nm.label : '';
+    }
+  }
+
+  function drawCover() {
+    if (!cctx) return;
+    cctx.clearRect(0, 0, W, H);
+    var i, p;
+    for (i = 0; i < coverStars.length; i++) { p = coverStars[i]; p.p += p.s;
+      cctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(p.p)); cctx.fillStyle = '#f2f0ff';
+      cctx.beginPath(); cctx.arc(p.x * W, p.y * H, p.r, 0, 6.28); cctx.fill(); }
+    cctx.strokeStyle = '#c9d6ea'; cctx.lineWidth = 1;
+    for (i = 0; i < coverRain.length; i++) { p = coverRain[i]; p.y += p.v; if (p.y > 1) { p.y = -0.05; p.x = Math.random(); }
+      cctx.globalAlpha = p.a; cctx.beginPath(); cctx.moveTo(p.x * W, p.y * H); cctx.lineTo(p.x * W - p.l * 0.2, p.y * H + p.l); cctx.stroke(); }
+    var cx = W / 2, cy = H * 0.42;
+    for (i = 0; i < coverMotes.length; i++) { p = coverMotes[i]; p.a0 += p.v; p.y -= p.vy; if (p.y < 0) p.y = 1;
+      var x = cx + Math.cos(p.a0) * p.rad, y = cy + (p.y - 0.5) * 420;
+      var g = cctx.createRadialGradient(x, y, 0, x, y, p.r * 5); g.addColorStop(0, 'rgba(255,214,150,1)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+      cctx.globalAlpha = p.al * Math.sin(p.y * Math.PI); cctx.fillStyle = g; cctx.beginPath(); cctx.arc(x, y, p.r * 5, 0, 6.28); cctx.fill(); }
+    cctx.globalAlpha = 1;
+  }
+
+  /* ---------- opening the book ---------- */
+  window.enterBook = function (resume) {
+    if (!cover || cover.classList.contains('opening')) return;
+    unlocked = true;
+    if (soundMode !== 'off') setSound(soundMode);
+    var target = 1;
+    if (resume) { var sp = parseInt(localStorage.getItem('lastPage'), 10); if (sp > 1) target = sp; }
+    else localStorage.setItem('lastPage', 1);
+    cover.classList.add('opening');
+    setTimeout(function () {
+      if (target !== currentPageGroup) rawGoTo(target);
+      document.body.classList.remove('cover-open');
+      document.body.classList.add('just-opened');
+      currentMood = null;
+      afterTurn(currentPageGroup, false);
+      cover.classList.add('closing');
+      setTimeout(function () { cover.style.display = 'none'; coverRunning = false; document.body.classList.remove('just-opened'); }, 950);
+    }, REDUCED ? 50 : 1350);
+  };
+
+  /* =========================================================
+     READING — gentle page turns, paragraphs that arrive
+     ========================================================= */
+  var rawGoTo = window.goToPage;
+  var turning = false;
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }) : null;
+
+  function prepareReveal(n) {
+    if (REDUCED || !io) return;
+    var g = groups[n - 1]; if (!g) return;
+    var els = g.querySelectorAll('.chapter-body > p, .chapter-body > .highlight-line, .chapter-body > .diary-entry, .diary-entry, .letter-body > p, .chapter-body > .scene-break, .chapter-end');
+    var vh = window.innerHeight;
+    els.forEach(function (el) {
+      el.classList.remove('in');
+      var r = el.getBoundingClientRect();
+      if (r.top > vh * 0.92) { el.classList.add('rv'); io.observe(el); }
+      else { el.classList.remove('rv'); }
+    });
+  }
+  function afterTurn(n, quiet) {
+    prepareReveal(n);
+    applyMood(n, quiet);
+    updateTea();
+  }
+  window.goToPage = function (n) {
+    n = parseInt(n, 10);
+    if (isNaN(n) || n < 1 || n > totalPageGroups || n === currentPageGroup || turning) { rawGoTo(n); return; }
+    if (REDUCED) { rawGoTo(n); afterTurn(n); return; }
+    turning = true;
+    pageRustle();
+    pagesContainer.classList.add('turning');
+    setTimeout(function () {
+      rawGoTo(n);
+      requestAnimationFrame(function () {
+        pagesContainer.classList.remove('turning');
+        afterTurn(n);
+        turning = false;
+      });
+    }, 320);
+  };
+  // goToPage is called by name from the reader's own functions, so rebind the global name
+  try { goToPage = window.goToPage; } catch (e) {}
+
+  /* ---------- the cup fills as you read ---------- */
+  var tea = null;
+  (function () {
+    var ind = $('pageIndicator'); if (!ind) return;
+    var wrap = document.createElement('span'); wrap.className = 'tea-progress'; wrap.title = 'The cup fills as you read';
+    wrap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<defs><clipPath id="tpClip"><path d="M4 8 H18 L16.6 19 Q16.3 21 14 21 H8 Q5.7 21 5.4 19 Z"/></clipPath></defs>' +
+      '<rect class="tp-fill" clip-path="url(#tpClip)" x="3" y="21" width="16" height="0" fill="#b8742c"/>' +
+      '<path d="M4 8 H18 L16.6 19 Q16.3 21 14 21 H8 Q5.7 21 5.4 19 Z" fill="none" stroke="#d4a843" stroke-width="1.3"/>' +
+      '<path d="M18 10.5 Q22 10.5 21.4 14 Q20.8 16.6 17 16.4" fill="none" stroke="#d4a843" stroke-width="1.3"/>' +
+      '<path class="tp-steam" d="M9 6 Q8 4 9.5 2.5"/><path class="tp-steam" style="animation-delay:1.2s" d="M13 6 Q12 4 13.5 2.5"/></svg>';
+    ind.parentNode.insertBefore(wrap, ind);
+    tea = wrap.querySelector('.tp-fill');
+  })();
+  function updateTea() {
+    if (!tea) return;
+    var k = totalPageGroups > 1 ? (currentPageGroup - 1) / (totalPageGroups - 1) : 1;
+    var h = 13 * k; tea.setAttribute('y', (21 - h).toFixed(2)); tea.setAttribute('height', h.toFixed(2));
+  }
+
+  /* ---------- start ---------- */
+  resize();
+  window.addEventListener('resize', function () { resize(); if (fxType) initFx(fxType); });
+  updateNavigation();
+  afterTurn(currentPageGroup, true);
+  if (!REDUCED) requestAnimationFrame(loop);
+  else { coverRunning = false; drawCover(); }
+})();
+</script>
 
 </body>
 </html>
